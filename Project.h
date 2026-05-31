@@ -19,4 +19,5 @@ public:
 
     void changeTaskStatus(int index, string status);
     void editTask(int index, string t, string d, string dl);
+    void filterByStatus(string status);
 };

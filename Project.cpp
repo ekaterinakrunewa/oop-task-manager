@@ -55,3 +55,18 @@ void Project::editTask(int index, string t, string d, string dl) {
         cout << "Invalid task number!" << endl;
     }
 }
+
+void Project::filterByStatus(string status) {
+    bool found = false;
+    for (Task* task : tasks) {
+
+        if (task->getStatus() == status) {
+            task->display();
+            cout << endl;
+            found = true;
+        }
+    }
+    if (!found) {
+        cout << "No tasks with this status found!" << endl;
+    }
+}

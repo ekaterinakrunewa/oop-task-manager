@@ -22,6 +22,7 @@ int main() {
         cout << "6. Search Task" << endl;
         cout << "7. Change Status" << endl;
         cout << "8. Edit Task" << endl;
+        cout << "9. Filter By Status" << endl;
         cout << "0. Exit" << endl;
         cin >> choice;
 
@@ -135,6 +136,18 @@ int main() {
             project.editTask(index - 1, title, description, deadline);
 
             cout << "Task updated successfully!" << endl;
+        }
+
+        else if (choice == 9) {
+
+            string status;
+
+            cin.ignore();
+
+            cout << "Enter status (To Do / In Progress / Done): ";
+            getline(cin, status);
+
+            project.filterByStatus(status);
         }
 
     } while (choice != 0);
