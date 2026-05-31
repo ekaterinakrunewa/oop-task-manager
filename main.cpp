@@ -20,6 +20,7 @@ int main() {
         cout << "4. Remove Task" << endl;
         cout << "5. Save To File" << endl;
         cout << "6. Search Task" << endl;
+        cout << "7. Change Status" << endl;
         cout << "0. Exit" << endl;
         cin >> choice;
 
@@ -90,6 +91,24 @@ int main() {
             getline(cin, title);
 
             project.searchTask(title);
+        }
+
+        else if (choice == 7) {
+
+            int index;
+            string status;
+
+            cout << "Task number: ";
+            cin >> index;
+
+            cin.ignore();
+
+            cout << "New status (To Do / In Progress / Done): ";
+            getline(cin, status);
+
+            project.changeTaskStatus(index - 1, status);
+
+            cout << "Status updated!" << endl;
         }
 
     } while (choice != 0);

@@ -21,4 +21,6 @@ public:
     string getStatus();
 
     virtual ~Task() {}
+
+    void setStatus(string newStatus);
 };

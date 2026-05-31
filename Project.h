@@ -14,6 +14,8 @@ public:
     void showTasks();
     void removeTask(int index);
     void searchTask(string title);
-    
+
     vector<Task*>& getTasks();
+
+    void changeTaskStatus(int index, string status);
 };

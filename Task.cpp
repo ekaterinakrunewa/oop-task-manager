@@ -22,3 +22,7 @@ string Task::getDeadline() {
 string Task::getStatus() {
     return status;
 }
+
+void Task::setStatus(string newStatus) {
+    status = newStatus;
+}

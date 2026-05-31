@@ -40,3 +40,9 @@ void Project::searchTask(string title) {
         cout << "Task not found!" << endl;
     }
 }
+
+void Project::changeTaskStatus(int index, string status) {
+    if (index >= 0 && index < tasks.size()) {
+        tasks[index]->setStatus(status);
+    }
+}
