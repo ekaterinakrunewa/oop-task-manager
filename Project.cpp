@@ -17,6 +17,7 @@ void Project::showTasks() {
 }
 void Project::removeTask(int index) {
     if (index >= 0 && index < tasks.size()) {
+        delete tasks[index];
         tasks.erase(tasks.begin() + index);
     }
 }
