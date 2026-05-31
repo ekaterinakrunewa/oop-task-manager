@@ -9,6 +9,11 @@ void Project::addTask(Task* task) {
 }
 
 void Project::showTasks() {
+    if (tasks.empty()) {
+        cout << "No tasks available." << endl;
+        return;
+    }
+
     for (int i = 0; i < tasks.size(); i++) {
         cout << "------------------------" << endl;
         cout << "Task #" << i + 1 << endl;
