@@ -46,3 +46,12 @@ void Project::changeTaskStatus(int index, string status) {
         tasks[index]->setStatus(status);
     }
 }
+
+void Project::editTask(int index, string t, string d, string dl) {
+    if (index >= 0 && index < tasks.size()) {
+        tasks[index]->editTask(t, d, dl);
+    }
+    else {
+        cout << "Invalid task number!" << endl;
+    }
+}

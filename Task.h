@@ -23,4 +23,5 @@ public:
     virtual ~Task() {}
 
     void setStatus(string newStatus);
+    void editTask(string t, string d, string dl);
 };

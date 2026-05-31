@@ -26,3 +26,9 @@ string Task::getStatus() {
 void Task::setStatus(string newStatus) {
     status = newStatus;
 }
+
+void Task::editTask(string t, string d, string dl) {
+    title = t;
+    description = d;
+    deadline = dl;
+}

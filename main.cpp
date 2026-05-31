@@ -21,6 +21,7 @@ int main() {
         cout << "5. Save To File" << endl;
         cout << "6. Search Task" << endl;
         cout << "7. Change Status" << endl;
+        cout << "8. Edit Task" << endl;
         cout << "0. Exit" << endl;
         cin >> choice;
 
@@ -109,6 +110,31 @@ int main() {
             project.changeTaskStatus(index - 1, status);
 
             cout << "Status updated!" << endl;
+        }
+
+        else if (choice == 8) {
+            int index;
+            string title;
+            string description;
+            string deadline;
+
+            cout << "Task number: ";
+            cin >> index;
+
+            cin.ignore();
+
+            cout << "New title: ";
+            getline(cin, title);
+
+            cout << "New description: ";
+            getline(cin, description);
+
+            cout << "New deadline: ";
+            getline(cin, deadline);
+
+            project.editTask(index - 1, title, description, deadline);
+
+            cout << "Task updated successfully!" << endl;
         }
 
     } while (choice != 0);
