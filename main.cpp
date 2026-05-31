@@ -187,5 +187,6 @@ int main() {
         }
     } while (choice != 0);
 
+    cout << "Goodbye!" << endl;
     return 0;
 }
