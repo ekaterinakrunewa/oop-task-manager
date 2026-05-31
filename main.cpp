@@ -10,6 +10,8 @@ int main() {
 
     Project project("School Project");
 
+    FileManager::loadFromFile(project);
+
     int choice;
 
     do {
@@ -23,6 +25,7 @@ int main() {
         cout << "7. Change Status" << endl;
         cout << "8. Edit Task" << endl;
         cout << "9. Filter By Status" << endl;
+        cout << "10. Load From File" << endl;
         cout << "0. Exit" << endl;
         cin >> choice;
 
@@ -150,6 +153,12 @@ int main() {
             project.filterByStatus(status);
         }
 
+        else if (choice == 10) {
+
+            FileManager::loadFromFile(project);
+
+            cout << "Tasks loaded!" << endl;
+        }
     } while (choice != 0);
 
     return 0;
