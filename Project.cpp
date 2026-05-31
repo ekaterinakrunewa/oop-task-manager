@@ -25,3 +25,18 @@ void Project::removeTask(int index) {
 vector<Task*>& Project::getTasks() {
     return tasks;
 }
+
+void Project::searchTask(string title) {
+    bool found = false;
+
+    for (Task* task : tasks) {
+        if (task->getTitle() == title) {
+            task->display();
+            found = true;
+        }
+    }
+
+    if (!found) {
+        cout << "Task not found!" << endl;
+    }
+}

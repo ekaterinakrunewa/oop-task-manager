@@ -19,6 +19,7 @@ int main() {
         cout << "3. Show Tasks" << endl;
         cout << "4. Remove Task" << endl;
         cout << "5. Save To File" << endl;
+        cout << "6. Search Task" << endl;
         cout << "0. Exit" << endl;
         cin >> choice;
 
@@ -79,6 +80,16 @@ int main() {
         else if (choice == 5) {
             FileManager::saveToFile(project);
             cout << "Saved successfully!" << endl;
+        }
+
+        else if (choice == 6) {
+            string title;
+
+            cin.ignore();
+            cout << "Title: ";
+            getline(cin, title);
+
+            project.searchTask(title);
         }
 
     } while (choice != 0);

@@ -13,6 +13,7 @@ public:
     void addTask(Task* task);
     void showTasks();
     void removeTask(int index);
-
+    void searchTask(string title);
+    
     vector<Task*>& getTasks();
 };
