@@ -10,10 +10,11 @@ void Project::addTask(Task* task) {
 
 void Project::showTasks() {
     for (int i = 0; i < tasks.size(); i++) {
+        cout << "------------------------" << endl;
         cout << "Task #" << i + 1 << endl;
         tasks[i]->display();
-        cout << endl;
     }
+    cout << "------------------------" << endl;
 }
 void Project::removeTask(int index) {
     if (index >= 0 && index < tasks.size()) {
