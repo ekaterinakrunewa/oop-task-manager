@@ -17,7 +17,8 @@ public:
 
     vector<Task*>& getTasks();
 
-    void changeTaskStatus(int index, string status);
-    void editTask(int index, string t, string d, string dl);
+    bool changeTaskStatus(int index, string status);
+    bool editTask(int index, string t, string d, string dl);
+    void clearTasks();
     void filterByStatus(string status);
 };

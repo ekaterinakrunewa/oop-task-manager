@@ -22,6 +22,13 @@ void Project::removeTask(int index) {
     }
 }
 
+void Project::clearTasks() {
+    for (Task* task : tasks) {
+        delete task;
+    }
+    tasks.clear();
+}
+
 vector<Task*>& Project::getTasks() {
     return tasks;
 }
@@ -41,19 +48,20 @@ void Project::searchTask(string title) {
     }
 }
 
-void Project::changeTaskStatus(int index, string status) {
+bool Project::changeTaskStatus(int index, string status) {
     if (index >= 0 && index < tasks.size()) {
         tasks[index]->setStatus(status);
+        return true;
     }
+    return false;
 }
 
-void Project::editTask(int index, string t, string d, string dl) {
+bool Project::editTask(int index, string t, string d, string dl) {
     if (index >= 0 && index < tasks.size()) {
         tasks[index]->editTask(t, d, dl);
+        return true;
     }
-    else {
-        cout << "Invalid task number!" << endl;
-    }
+    return false;
 }
 
 void Project::filterByStatus(string status) {

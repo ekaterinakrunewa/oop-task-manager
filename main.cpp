@@ -37,6 +37,11 @@ int main() {
             cout << "Title: ";
             getline(cin, title);
 
+            if (title.empty()) {
+                cout << "Title cannot be empty!" << endl;
+                continue;
+            }
+
             cout << "Description: ";
             getline(cin, desc);
 
@@ -57,6 +62,11 @@ int main() {
             cout << "Title: ";
             getline(cin, title);
 
+            if (title.empty()) {
+                cout << "Title cannot be empty!" << endl;
+                continue;
+            }
+
             cout << "Description: ";
             getline(cin, desc);
 
@@ -67,6 +77,11 @@ int main() {
             getline(cin, status);
             cout << "Priority: ";
             cin >> priority;
+
+            if (priority < 1 || priority > 10) {
+                cout << "Priority must be between 1 and 10!" << endl;
+                continue;
+            }
 
             project.addTask(new ImportantTask(title, desc, deadline, status, priority));
         }
@@ -80,7 +95,12 @@ int main() {
 
             cout << "Task number: ";
             cin >> index;
-             project.removeTask(index - 1);
+            if (index < 1) {
+                cout << "Invalid task number!" << endl;
+            }
+            else {
+                project.removeTask(index - 1);
+            }
         }
 
         else if (choice == 5) {
@@ -111,9 +131,12 @@ int main() {
             cout << "New status (To Do / In Progress / Done): ";
             getline(cin, status);
 
-            project.changeTaskStatus(index - 1, status);
-
-            cout << "Status updated!" << endl;
+            if (index < 1 || !project.changeTaskStatus(index - 1, status)) {
+                cout << "Invalid task number!" << endl;
+            }
+            else {
+                cout << "Status updated!" << endl;
+            }
         }
 
         else if (choice == 8) {
@@ -136,9 +159,12 @@ int main() {
             cout << "New deadline: ";
             getline(cin, deadline);
 
-            project.editTask(index - 1, title, description, deadline);
-
-            cout << "Task updated successfully!" << endl;
+            if (index < 1 || !project.editTask(index - 1, title, description, deadline)) {
+                cout << "Invalid task number!" << endl;
+            }
+            else {
+                cout << "Task updated successfully!" << endl;
+            }
         }
 
         else if (choice == 9) {

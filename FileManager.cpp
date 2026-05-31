@@ -24,6 +24,8 @@ void FileManager::loadFromFile(Project& project) {
         return;
     }
 
+    project.clearTasks();
+
     string title;
     string description;
     string deadline;
