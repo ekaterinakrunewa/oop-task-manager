@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include "Project.h"
 #include "SimpleTask.h"
 #include "ImportantTask.h"
@@ -27,7 +28,15 @@ int main() {
         cout << "9. Filter By Status" << endl;
         cout << "10. Load From File" << endl;
         cout << "0. Exit" << endl;
+        cout << "Enter choice: ";
         cin >> choice;
+
+        if (!cin) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input! Please enter a number." << endl;
+            continue;
+        }
 
         if (choice == 1) {
             string title, desc, deadline, status;
@@ -77,8 +86,10 @@ int main() {
             getline(cin, status);
             cout << "Priority: ";
             cin >> priority;
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-            if (priority < 1 || priority > 10) {
+            if (!cin || priority < 1 || priority > 10) {
+                cin.clear();
                 cout << "Priority must be between 1 and 10!" << endl;
                 continue;
             }
@@ -95,6 +106,7 @@ int main() {
 
             cout << "Task number: ";
             cin >> index;
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             if (index < 1) {
                 cout << "Invalid task number!" << endl;
             }
@@ -125,8 +137,7 @@ int main() {
 
             cout << "Task number: ";
             cin >> index;
-
-            cin.ignore();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
             cout << "New status (To Do / In Progress / Done): ";
             getline(cin, status);
@@ -147,8 +158,7 @@ int main() {
 
             cout << "Task number: ";
             cin >> index;
-
-            cin.ignore();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
             cout << "New title: ";
             getline(cin, title);
@@ -184,6 +194,9 @@ int main() {
             FileManager::loadFromFile(project);
 
             cout << "Tasks loaded!" << endl;
+        }
+        else if (choice != 0) {
+            cout << "Invalid choice! Please try again." << endl;
         }
     } while (choice != 0);
 

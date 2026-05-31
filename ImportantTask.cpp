@@ -14,3 +14,7 @@ void ImportantTask::display() {
     cout << "Status: " << status << endl;
     cout << "Priority: " << priorityLevel << endl;
 }
+
+int ImportantTask::getPriority() const {
+    return priorityLevel;
+}

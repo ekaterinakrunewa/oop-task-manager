@@ -9,4 +9,5 @@ public:
     ImportantTask(string t, string d, string dl, string s, int p);
 
     void display() override;
+    int getPriority() const;
 };
